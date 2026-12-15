@@ -1,7 +1,8 @@
-using RemoteArrays: RemoteArrays
 using Aqua: Aqua
+using RemoteArrays: RemoteArrays
 using Test: @testset
 
 @testset "Code quality (Aqua.jl)" begin
-    Aqua.test_all(RemoteArrays)
+    # DistributedNext is only a dependency to cap the version Dagger uses.
+    Aqua.test_all(RemoteArrays; stale_deps = (; ignore = [:DistributedNext]))
 end
